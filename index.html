@@ -432,17 +432,84 @@
     }
 
     @media print {
-      body { background: #fff; }
-      .btn-primary, .btn-ghost { display: none; }
-      .card, .area-card { box-shadow: none; border: 1px solid #ccc; }
-      input { border: none; padding: 0; background: transparent; font-size: 0.9rem; }
-      .area-subtotal { padding: 0.5rem 0; }
+      /* Hide interactive elements */
+      .btn, .btn-primary, .btn-ghost,
+      button, input[type="button"], input[type="submit"],
+      .theme-toggle, .remove-area-btn {
+        display: none !important;
+      }
+
+      /* White backgrounds, no shadows */
+      body, .app, .card, .area-card, .result-card {
+        background: #fff !important;
+        color: #000 !important;
+        box-shadow: none !important;
+        border: 1px solid #ccc !important;
+      }
+      body {
+        margin: 0;
+        padding: 0;
+      }
+
+      /* Single-column layout for print */
+      .app-grid, .field-grid, .results-grid, .areas-list {
+        display: block !important;
+      }
+
+      /* Table formatting */
+      table {
+        width: 100% !important;
+        border-collapse: collapse !important;
+      }
+      th, td {
+        border: 1px solid #999 !important;
+        padding: 4px 6px !important;
+      }
+      th {
+        background: #f0f0f0 !important;
+        font-weight: bold !important;
+        color: #000 !important;
+      }
+
+      /* Headers */
+      .header, .card-title, .brand h1 {
+        color: #000 !important;
+        border-bottom: 1px solid #ccc !important;
+      }
+      .header p { color: #333 !important; }
+
+      /* Result highlights */
+      .result-card.highlight {
+        background: #eee !important;
+        color: #000 !important;
+        border-color: #ccc !important;
+      }
+
+      /* Numeric readouts */
+      .result-card .dual span,
+      .result-card.highlight .result-label,
+      .row strong {
+        color: #000 !important;
+      }
+
+      /* Hide non-essential */
+      .footer-note, .formula, .hint, .brand {
+        display: none !important;
+      }
+
+      /* Show inputs as text for reference */
+      input[type="number"] {
+        border: none !important;
+        padding: 0 !important;
+        background: transparent !important;
+      }
+
+      /* Page-break control */
+      .area-card, .result-card {
+        page-break-inside: avoid !important;
+        margin-bottom: 0.5cm !important;
+      }
       .subtotal-box { border: 1px solid #ccc; }
-      .footer-note { display: none; }
-      .header p { color: #333; }
-      .result-card .dual span { color: #000; }
-      .result-card.highlight { background: #eee; color: #000; border-color: #ccc; }
-      .result-card.highlight .result-label { color: #333; }
     }
   </style>
 </head>
